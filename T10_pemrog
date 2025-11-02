@@ -1,0 +1,66 @@
+#include <iostream>   // library untuk input dan output (cin, cout)
+#include <string>     // library untuk menggunakan tipe data string
+#include <iomanip>    // library untuk mengatur tampilan angka (setprecision)
+using namespace std;  // biar gak perlu nulis std:: setiap kali pakai fungsi dari std
+
+// struktur untuk menyimpan data tiap pasien
+struct Pasien {
+    string nama;             // menyimpan nama pasien
+    string jenis_penyakit;   // menyimpan jenis penyakit pasien
+    string alamat;           // menyimpan alamat pasien
+    float biaya_perawatan;   // menyimpan biaya perawatan pasien
+};
+
+int main() {
+    int jumlah;              // variabel untuk jumlah pasien
+    float totalBiaya = 0;    // variabel untuk menampung total semua biaya
+
+    cout << "=== PROGRAM DATA PASIEN RUMAH SAKIT ===" << endl;
+    cout << "Masukkan jumlah pasien: ";
+    cin >> jumlah;           // input jumlah pasien dari user
+    cin.ignore();            // membersihkan buffer agar getline berikutnya tidak terlewat
+
+    // alokasi memori dinamis sesuai jumlah pasien yang dimasukkan user
+    Pasien *pasien = new Pasien[jumlah]; 
+
+    // perulangan untuk menginput data tiap pasien
+    for (int i = 0; i < jumlah; i++) {
+        cout << "\nData Pasien ke-" << i + 1 << endl;
+
+        cout << "Nama Pasien       : ";
+        getline(cin, pasien[i].nama);              // input nama pasien (bisa ada spasi)
+
+        cout << "Jenis Penyakit    : ";
+        getline(cin, pasien[i].jenis_penyakit);   // input jenis penyakit pasien
+
+        cout << "Alamat Pasien     : ";
+        getline(cin, pasien[i].alamat);           // input alamat pasien
+
+        cout << "Biaya Perawatan   : Rp ";
+        cin >> pasien[i].biaya_perawatan;         // input biaya perawatan pasien
+        cin.ignore();                             // bersihkan buffer setelah input angka
+
+        totalBiaya += pasien[i].biaya_perawatan;  // tambahkan biaya perawatan ke total
+    }
+
+    // menampilkan data semua pasien yang sudah diinput
+    cout << "\n=== DAFTAR PASIEN DAN BIAYANYA ===" << endl;
+    cout << fixed << setprecision(2);  // menampilkan angka desimal 2 digit di belakang koma
+
+    // perulangan untuk menampilkan semua data pasien
+    for (int i = 0; i < jumlah; i++) {
+        cout << "\nPasien ke-" << i + 1 << endl;
+        cout << "Nama Pasien     : " << pasien[i].nama << endl;             // tampilkan nama
+        cout << "Jenis Penyakit  : " << pasien[i].jenis_penyakit << endl;   // tampilkan penyakit
+        cout << "Alamat Pasien   : " << pasien[i].alamat << endl;           // tampilkan alamat
+        cout << "Biaya Perawatan : Rp " << pasien[i].biaya_perawatan << endl; // tampilkan biaya
+    }
+
+    // menampilkan total biaya dari semua pasien
+    cout << "\n======================================" << endl;
+    cout << "Total Biaya Seluruh Pasien : Rp " << totalBiaya << endl;
+    cout << "======================================" << endl;
+
+    delete[] pasien;   // menghapus data dari memori (menghindari memory leak)
+    return 0;          // program selesai dengan sukses
+}
